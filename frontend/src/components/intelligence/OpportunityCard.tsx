@@ -16,13 +16,18 @@ export const OpportunityCard: React.FC<OpportunityCardProps> = ({
   const navigate = useNavigate();
   const turnOpportunityIntoMission = useMissionsStore((state) => state.turnOpportunityIntoMission);
 
-  const priorityStyles: Record<OpportunityPriority, { bg: string; text: string; border: string }> = {
+  const priorityStyles: Record<string, { bg: string; text: string; border: string }> = {
+    Critical: { bg: 'bg-rose-500/10', text: 'text-rose-400', border: 'border-rose-500/30' },
+    critical: { bg: 'bg-rose-500/10', text: 'text-rose-400', border: 'border-rose-500/30' },
     High: { bg: 'bg-rose-500/10', text: 'text-rose-400', border: 'border-rose-500/30' },
+    high: { bg: 'bg-rose-500/10', text: 'text-rose-400', border: 'border-rose-500/30' },
     Medium: { bg: 'bg-amber-500/10', text: 'text-amber-400', border: 'border-amber-500/30' },
+    medium: { bg: 'bg-amber-500/10', text: 'text-amber-400', border: 'border-amber-500/30' },
     Low: { bg: 'bg-blue-500/10', text: 'text-blue-400', border: 'border-blue-500/30' },
+    low: { bg: 'bg-blue-500/10', text: 'text-blue-400', border: 'border-blue-500/30' },
   };
 
-  const pStyle = priorityStyles[opportunity.priority];
+  const pStyle = priorityStyles[opportunity.priority] || priorityStyles.High;
 
   const missions = useMissionsStore((state) => state.missions);
   const activeMission = missions.find((m) => 

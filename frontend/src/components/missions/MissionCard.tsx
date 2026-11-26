@@ -14,13 +14,18 @@ export const MissionCard: React.FC<MissionCardProps> = ({ mission }) => {
 
   const completedTasks = mission.checklist.filter((item) => item.completed).length;
 
-  const priorityStyles: Record<MissionPriority, { bg: string; text: string; border: string }> = {
+  const priorityStyles: Record<string, { bg: string; text: string; border: string }> = {
+    Critical: { bg: 'bg-rose-500/10', text: 'text-rose-400', border: 'border-rose-500/30' },
+    critical: { bg: 'bg-rose-500/10', text: 'text-rose-400', border: 'border-rose-500/30' },
     High: { bg: 'bg-rose-500/10', text: 'text-rose-400', border: 'border-rose-500/30' },
+    high: { bg: 'bg-rose-500/10', text: 'text-rose-400', border: 'border-rose-500/30' },
     Medium: { bg: 'bg-amber-500/10', text: 'text-amber-400', border: 'border-amber-500/30' },
+    medium: { bg: 'bg-amber-500/10', text: 'text-amber-400', border: 'border-amber-500/30' },
     Low: { bg: 'bg-blue-500/10', text: 'text-blue-400', border: 'border-blue-500/30' },
+    low: { bg: 'bg-blue-500/10', text: 'text-blue-400', border: 'border-blue-500/30' },
   };
 
-  const statusStyles: Record<MissionStatus, { bg: string; text: string; border: string; icon: any }> = {
+  const statusStyles: Record<string, { bg: string; text: string; border: string; icon: any }> = {
     Recommended: { bg: 'bg-purple-500/10', text: 'text-purple-400', border: 'border-purple-500/30', icon: Sparkles },
     'Not Started': { bg: 'bg-slate-800/80', text: 'text-slate-300', border: 'border-slate-700', icon: Clock },
     'In Progress': { bg: 'bg-emerald-500/10', text: 'text-emerald-400', border: 'border-emerald-500/30', icon: PlayCircle },
@@ -28,8 +33,8 @@ export const MissionCard: React.FC<MissionCardProps> = ({ mission }) => {
     Paused: { bg: 'bg-amber-500/10', text: 'text-amber-400', border: 'border-amber-500/30', icon: PauseCircle },
   };
 
-  const pStyle = priorityStyles[mission.priority];
-  const sStyle = statusStyles[mission.status];
+  const pStyle = priorityStyles[mission.priority] || priorityStyles.High;
+  const sStyle = statusStyles[mission.status] || statusStyles.Recommended;
   const StatusIcon = sStyle.icon;
 
   const handleClick = () => {

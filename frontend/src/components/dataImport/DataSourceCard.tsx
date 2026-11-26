@@ -45,7 +45,7 @@ export const DataSourceCard: React.FC<DataSourceCardProps> = ({
     Imported: { bg: 'bg-emerald-500/15', text: 'text-emerald-400', border: 'border-emerald-500/30', icon: CheckCircle2 },
   };
 
-  const sStyle = statusStyles[source.status];
+  const sStyle = statusStyles[source.status] || statusStyles['Not Uploaded'];
   const StatusIcon = sStyle.icon;
 
   return (

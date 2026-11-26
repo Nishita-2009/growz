@@ -190,7 +190,7 @@ export const DEMO_INTELLIGENCE_OVERVIEW: IntelligenceOverview = {
       id: 'opp-shift-direct-delivery',
       title: 'Shift Delivery Orders to WhatsApp Direct',
       category: 'Profitability',
-      priority: 'critical',
+      priority: 'high',
       problem: 'Swiggy & Zomato platform fees (22%) compress takeout profit margins.',
       evidence: 'Delivery platforms generated ₹1,45,500 in sales last month but incurred ₹32,010 in commission fees.',
       reasoning: 'Converting 25% of existing delivery customers to direct WhatsApp ordering recovers 22% in platform fees while building direct customer relationships.',
