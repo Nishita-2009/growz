@@ -54,8 +54,8 @@ export const CustomerValueSection: React.FC<CustomerValueSectionProps> = ({ reve
                       </div>
                     </td>
                     <td className="py-3 px-4 text-slate-300 font-semibold">{driver.orders.toLocaleString()}</td>
-                    <td className="py-3 px-4 text-emerald-400 font-extrabold">${driver.totalRevenue.toLocaleString()}</td>
-                    <td className="py-3 px-4 text-slate-300">${driver.avgOrderValue.toFixed(2)}</td>
+                    <td className="py-3 px-4 text-emerald-400 font-extrabold">₹{driver.totalRevenue.toLocaleString('en-IN')}</td>
+                    <td className="py-3 px-4 text-slate-300">₹{driver.avgOrderValue.toFixed(2)}</td>
                     <td className="py-3 px-4 font-sans text-slate-400">{driver.lastPurchase}</td>
                   </tr>
                 ))}

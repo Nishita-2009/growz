@@ -62,7 +62,7 @@ export const CampaignTable: React.FC<CampaignTableProps> = ({ campaigns }) => {
                     {camp.channel}
                   </span>
                 </td>
-                <td className="py-3.5 px-4 text-slate-200 font-bold">${camp.spend}</td>
+                <td className="py-3.5 px-4 text-slate-200 font-bold">₹{camp.spend.toLocaleString('en-IN')}</td>
                 <td className="py-3.5 px-4 text-sky-400 font-bold">{camp.leads}</td>
                 <td className="py-3.5 px-4 text-emerald-400 font-bold">{camp.customers}</td>
                 <td className="py-3.5 px-4 text-slate-200">{camp.conversionRate.toFixed(1)}%</td>

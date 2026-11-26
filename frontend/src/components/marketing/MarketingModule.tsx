@@ -32,8 +32,8 @@ import {
 } from 'lucide-react';
 
 const formatCurrency = (val: number | null) => {
-  if (val === null || val === undefined) return '$0';
-  return `$${val.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+  if (val === null || val === undefined) return '₹0';
+  return `₹${val.toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
 };
 
 const formatNumber = (val: number | null) => {
@@ -90,7 +90,7 @@ export const MarketingModule: React.FC = () => {
       id: 'mkt-spend',
       title: 'Marketing Spend',
       value: formatCurrency(mData.total_spend),
-      change: '$0.00',
+      change: '₹0.00',
       isPositive: true,
       indicator: 'total invested',
       iconName: 'DollarSign'

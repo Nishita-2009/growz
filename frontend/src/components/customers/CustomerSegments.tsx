@@ -79,7 +79,7 @@ export const CustomerSegments: React.FC<CustomerSegmentsProps> = ({
 
               <div className="mt-3 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
                 <span className="text-[11px] text-slate-500">Avg Value</span>
-                <span className="font-mono font-bold text-slate-200">${seg.avgValue.toFixed(2)}</span>
+                <span className="font-mono font-bold text-slate-200">₹{seg.avgValue.toFixed(2)}</span>
               </div>
             </button>
           );

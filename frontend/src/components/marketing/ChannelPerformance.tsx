@@ -104,7 +104,7 @@ export const ChannelPerformance: React.FC<ChannelPerformanceProps> = ({ channels
                     </span>
                   </td>
                   <td className="py-3.5 px-4 text-slate-300">
-                    {ch.spend ? `$${ch.spend}` : '—'}
+                    {ch.spend ? `₹${ch.spend.toLocaleString('en-IN')}` : '—'}
                   </td>
                   <td className="py-3.5 px-4 font-sans">
                     {ch.roi ? (

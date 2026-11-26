@@ -28,35 +28,44 @@ export const INITIAL_DATA_SOURCES: BusinessDataSource[] = [
     category: 'Products',
     description: 'Product catalog, SKUs, category classifications, wholesale cost, and retail selling price.',
     supportedFormats: ['CSV', 'XLSX'],
-    status: 'Ready',
-    recordCount: 310,
-    lastImported: '2026-09-20 16:45',
-    fileName: 'product_catalog_master.csv',
-    dataQualityScore: 92
+    status: 'Imported',
+    recordCount: 48,
+    lastImported: '2026-10-04 16:45',
+    fileName: 'cafe_menu_products_master.csv',
+    dataQualityScore: 98
   },
   {
     id: 'source-expenses',
     category: 'Expenses',
     description: 'Operational expenses, vendor payments, payroll totals, marketing ad spend, and overhead costs.',
     supportedFormats: ['CSV', 'XLSX'],
-    status: 'Not Uploaded',
-    dataQualityScore: 0
+    status: 'Imported',
+    recordCount: 1240,
+    lastImported: '2026-10-05 18:20',
+    fileName: 'cafe_operational_expenses_q3.xlsx',
+    dataQualityScore: 96
   },
   {
     id: 'source-inventory',
     category: 'Inventory',
     description: 'Warehouse stock balances, SKU reorder points, holding costs, and supplier lead times.',
     supportedFormats: ['CSV', 'XLSX'],
-    status: 'Not Uploaded',
-    dataQualityScore: 0
+    status: 'Imported',
+    recordCount: 48,
+    lastImported: '2026-10-05 08:30',
+    fileName: 'inventory_stock_snapshot.csv',
+    dataQualityScore: 97
   },
   {
     id: 'source-marketing',
     category: 'Marketing',
     description: 'Ad channel spend, campaign clicks, impressions, conversion tracking, and email open metrics.',
     supportedFormats: ['CSV', 'XLSX'],
-    status: 'Not Uploaded',
-    dataQualityScore: 0
+    status: 'Imported',
+    recordCount: 38,
+    lastImported: '2026-10-03 11:00',
+    fileName: 'marketing_roas_campaigns.csv',
+    dataQualityScore: 94
   }
 ];
 

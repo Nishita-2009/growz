@@ -11,6 +11,8 @@ interface AuthState {
   loading: boolean;
   error: string | null;
   isDemoMode: boolean;
+  isGuestMode: boolean;
+  guestUid: string | null;
 
   setLoading: (loading: boolean) => void;
   setError: (error: string | null) => void;
@@ -21,6 +23,8 @@ interface AuthState {
   logout: () => Promise<void>;
   enterDemoMode: () => void;
   exitDemoMode: () => void;
+  startGuestOnboarding: () => void;
+  startMyBusinessFromDemo: () => void;
 }
 
 function formatAuthError(err: any): string {
@@ -69,18 +73,49 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   loading: true,
   error: null,
   isDemoMode: false,
+  isGuestMode: false,
+  guestUid: null,
 
   setLoading: (loading) => set({ loading }),
   setError: (error) => set({ error }),
 
   initAuth: () => {
     set({ loading: true });
+
+    // Restore persisted demo or guest session mode immediately
+    try {
+      const savedMode = localStorage.getItem('growz_session_mode');
+      const savedGuestUid = localStorage.getItem('growz_guest_uid');
+
+      if (savedMode === 'demo') {
+        get().enterDemoMode();
+        set({ loading: false });
+      } else if (savedMode === 'guest' && savedGuestUid) {
+        get().startGuestOnboarding();
+        set({ loading: false });
+      }
+    } catch (e) {
+      console.warn('Could not read saved session mode from localStorage:', e);
+    }
+
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       if (user) {
         try {
           const token = await user.getIdToken();
           const profile = await authService.getMe(token);
-          set({ firebaseUser: user, userProfile: profile, token, loading: false, error: null, isDemoMode: false });
+          try {
+            localStorage.setItem('growz_session_mode', 'auth');
+          } catch (e) {}
+          set({ 
+            firebaseUser: user, 
+            userProfile: profile, 
+            token, 
+            loading: false, 
+            error: null, 
+            isDemoMode: false,
+            isGuestMode: false,
+            guestUid: null
+          });
           useBusinessProfileStore.getState().hydrateForUser(user.uid, false);
         } catch (err: any) {
           console.error('Failed to load user backend profile:', err);
@@ -89,7 +124,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         }
       } else {
         const isDemo = get().isDemoMode;
-        if (!isDemo) {
+        const isGuest = get().isGuestMode;
+        if (!isDemo && !isGuest) {
           set({ firebaseUser: null, userProfile: null, token: null, loading: false, error: null });
           useBusinessProfileStore.getState().hydrateForUser(null, false);
         } else {
@@ -101,7 +137,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 
   loginWithEmail: async (email, pass) => {
-    set({ loading: true, error: null, isDemoMode: false });
+    set({ loading: true, error: null, isDemoMode: false, isGuestMode: false });
     try {
       await authService.loginWithEmail(email, pass);
     } catch (err: any) {
@@ -110,7 +146,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 
   signUpWithEmail: async (email, pass) => {
-    set({ loading: true, error: null, isDemoMode: false });
+    set({ loading: true, error: null, isDemoMode: false, isGuestMode: false });
     try {
       await authService.signUpWithEmail(email, pass);
     } catch (err: any) {
@@ -119,7 +155,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 
   loginWithGoogle: async () => {
-    set({ loading: true, error: null, isDemoMode: false });
+    set({ loading: true, error: null, isDemoMode: false, isGuestMode: false });
     try {
       await authService.loginWithGoogle();
     } catch (err: any) {
@@ -130,29 +166,100 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   logout: async () => {
     set({ loading: true });
     try {
-      if (!get().isDemoMode) {
+      localStorage.removeItem('growz_session_mode');
+      localStorage.removeItem('growz_guest_uid');
+      if (!get().isDemoMode && !get().isGuestMode) {
         await authService.logout();
       }
-      set({ firebaseUser: null, userProfile: null, token: null, loading: false, error: null, isDemoMode: false });
+      set({ 
+        firebaseUser: null, 
+        userProfile: null, 
+        token: null, 
+        loading: false, 
+        error: null, 
+        isDemoMode: false,
+        isGuestMode: false,
+        guestUid: null
+      });
       useBusinessProfileStore.getState().hydrateForUser(null, false);
     } catch (err: any) {
       set({ error: formatAuthError(err), loading: false });
     }
   },
 
+  startGuestOnboarding: () => {
+    let guestUid: string | null = null;
+    try {
+      guestUid = localStorage.getItem('growz_guest_uid');
+      if (!guestUid) {
+        guestUid = `guest-${Math.random().toString(36).substring(2, 9)}-${Date.now()}`;
+        localStorage.setItem('growz_guest_uid', guestUid);
+      }
+      localStorage.setItem('growz_session_mode', 'guest');
+    } catch (e) {
+      guestUid = guestUid || `guest-session-${Date.now()}`;
+    }
+
+    const guestProfile: UserProfile = {
+      id: guestUid,
+      firebase_uid: guestUid,
+      email: 'guest@growz.app',
+      full_name: 'Guest Business Owner',
+      is_active: true,
+      organizations: [
+        {
+          id: `${guestUid}-org`,
+          name: 'My Business Workspace',
+          slug: 'my-business-workspace',
+          business_type: 'MSME Business',
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+        }
+      ],
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString()
+    };
+
+    set({
+      isDemoMode: false,
+      isGuestMode: true,
+      guestUid,
+      firebaseUser: null,
+      userProfile: guestProfile,
+      token: null,
+      loading: false,
+      error: null
+    });
+
+    useBusinessProfileStore.getState().hydrateForUser(guestUid, false);
+  },
+
+  startMyBusinessFromDemo: () => {
+    try {
+      localStorage.removeItem('growz_session_mode');
+    } catch (e) {}
+    get().startGuestOnboarding();
+    const guestUid = get().guestUid;
+    useBusinessProfileStore.getState().resetOnboarding(guestUid);
+  },
+
   enterDemoMode: () => {
+    try {
+      localStorage.setItem('growz_session_mode', 'demo');
+    } catch (e) {}
+
     const demoUserProfile: UserProfile = {
       id: '00000000-0000-0000-0000-000000000000',
       firebase_uid: 'demo-user-uid',
-      email: 'demo@growz.app',
-      full_name: 'Growz Demo User',
+      email: 'owner@nishcafe.in',
+      full_name: 'Nishita Sri (Demo Owner)',
       is_active: true,
       organizations: [
         {
           id: '00000000-0000-0000-0000-000000000001',
-          name: 'Apex Retail (Demo)',
-          slug: 'apex-retail-demo',
-          business_type: 'Retail Store',
+          name: 'Nish Cafe & Artisan Kitchen (Demo)',
+          slug: 'nish-cafe-demo',
+          business_type: 'Restaurant & Cafe',
           created_at: new Date().toISOString(),
           updated_at: new Date().toISOString(),
         }
@@ -162,6 +269,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     };
     set({
       isDemoMode: true,
+      isGuestMode: false,
+      guestUid: null,
       firebaseUser: null,
       userProfile: demoUserProfile,
       token: null,
@@ -172,8 +281,13 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   },
 
   exitDemoMode: () => {
+    try {
+      localStorage.removeItem('growz_session_mode');
+    } catch (e) {}
     set({
       isDemoMode: false,
+      isGuestMode: false,
+      guestUid: null,
       firebaseUser: null,
       userProfile: null,
       token: null,

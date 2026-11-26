@@ -11,7 +11,8 @@ import { MarketingModule } from '../components/marketing/MarketingModule';
 import { MissionsModule } from '../components/missions/MissionsModule';
 import { OpportunitiesModule } from '../components/intelligence/OpportunitiesModule';
 import { DataImportModule } from '../components/dataImport/DataImportModule';
-import { ModulePlaceholder } from './modules/ModulePlaceholder';
+import { SettingsModule } from '../components/settings/SettingsModule';
+import { BusinessProfileModule } from '../components/profile/BusinessProfileModule';
 import { NotFoundPage } from './NotFoundPage';
 import { 
   LayoutDashboard, 
@@ -44,7 +45,7 @@ interface SidebarItem {
 export const AppShell: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { userProfile, logout, isDemoMode, exitDemoMode } = useAuthStore();
+  const { userProfile, logout, isDemoMode, exitDemoMode, startMyBusinessFromDemo } = useAuthStore();
   const { profile, resetOnboarding } = useBusinessProfileStore();
   const config = getDashboardConfig(profile);
 
@@ -196,14 +197,33 @@ export const AppShell: React.FC = () => {
       {/* Main Content Area */}
       <main className="flex-1 flex flex-col min-w-0 overflow-auto">
         {isDemoMode && (
-          <div className="bg-amber-500/10 border-b border-amber-500/30 px-4 py-2 text-center text-xs text-amber-300 font-medium flex items-center justify-center gap-3 shrink-0">
-            <span>✨ <strong>DEMO MODE:</strong> You are exploring Growz with sample business metrics. Real user data is protected.</span>
-            <button
-              onClick={() => exitDemoMode()}
-              className="px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 text-xs font-bold transition-all border border-amber-500/40 ml-2"
-            >
-              Exit Demo & Sign In
-            </button>
+          <div className="bg-amber-500/10 border-b border-amber-500/30 px-4 py-2.5 text-xs text-amber-300 font-medium flex flex-wrap items-center justify-between gap-3 shrink-0">
+            <div className="flex items-center space-x-2">
+              <span className="flex h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
+              <span>
+                <strong>Demo Mode — Sample Business Data:</strong> Exploring Nish Cafe & Artisan Kitchen (Jubilee Hills, Hyderabad). Real MSME data is protected.
+              </span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <button
+                onClick={() => {
+                  startMyBusinessFromDemo();
+                  navigate('/app');
+                }}
+                className="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition-all shadow-sm flex items-center space-x-1"
+              >
+                <span>Start My Business</span>
+              </button>
+              <button
+                onClick={() => {
+                  exitDemoMode();
+                  navigate('/');
+                }}
+                className="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 text-xs font-bold transition-all border border-amber-500/40"
+              >
+                Exit Demo
+              </button>
+            </div>
           </div>
         )}
 
@@ -233,7 +253,15 @@ export const AppShell: React.FC = () => {
             </div>
 
             <button
-              onClick={() => isDemoMode ? exitDemoMode() : logout()}
+              onClick={() => {
+                if (isDemoMode) {
+                  exitDemoMode();
+                  navigate('/');
+                } else {
+                  logout();
+                  navigate('/');
+                }
+              }}
               className="px-3.5 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-xs font-semibold flex items-center space-x-1.5 transition-all border border-rose-500/20"
               title={isDemoMode ? "Exit Demo" : "Sign Out"}
             >
@@ -254,8 +282,8 @@ export const AppShell: React.FC = () => {
             <Route path="marketing" element={<MarketingModule />} />
             <Route path="missions/*" element={<MissionsModule />} />
             <Route path="opportunities/*" element={<OpportunitiesModule />} />
-            <Route path="settings" element={<ModulePlaceholder moduleId="settings" />} />
-            <Route path="profile" element={<ModulePlaceholder moduleId="profile" />} />
+            <Route path="settings" element={<SettingsModule />} />
+            <Route path="profile" element={<BusinessProfileModule />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </div>

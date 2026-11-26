@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useBusinessProfileStore } from '../../stores/useBusinessProfileStore';
 import { useAppStore } from '../../stores/useAppStore';
 import { 
@@ -86,6 +87,7 @@ const GOALS_LIST: { id: BusinessGoal; label: string; icon: React.FC<{ className?
 ];
 
 export const BusinessOnboarding: React.FC = () => {
+  const navigate = useNavigate();
   const { currentStep, profile, setStep, nextStep, prevStep, updateProfile, completeOnboarding, isCompleted } = useBusinessProfileStore();
   const { setActiveTab } = useAppStore();
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -121,6 +123,7 @@ export const BusinessOnboarding: React.FC = () => {
 
   const handleGoToDashboard = () => {
     setActiveTab('app');
+    navigate('/app');
   };
 
   // Completion Screen

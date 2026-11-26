@@ -379,24 +379,24 @@ export const AI_CUSTOMER_INSIGHTS_DEMO: CustomerInsight[] = [
   {
     id: 'insight_1',
     category: 'Retention',
-    whatWeFound: 'Returning customers generate significantly higher average order values ($130+) than first-time buyers ($85).',
-    whyItMatters: 'Improving repeat purchases by 5% could increase total monthly revenue by over 14% without incurring additional customer acquisition costs.',
-    whatToDo: 'Create an automated post-purchase email onboarding sequence for recent first-time buyers within 7 days of their initial order.'
+    whatWeFound: 'Returning cafe regulars generate significantly higher average order values (₹580+) than first-time visitors (₹380).',
+    whyItMatters: 'Improving repeat dining frequency by 5% increases total monthly revenue by over 14% without incurring additional customer acquisition costs.',
+    whatToDo: 'Create an automated post-visit WhatsApp welcome sequence for recent first-time diners within 3 days of their initial order.'
   },
   {
     id: 'insight_2',
     category: 'Value',
-    whatWeFound: '24 customers who previously purchased every 2-3 weeks have exceeded their expected purchase window by 30+ days.',
-    whyItMatters: 'At-risk high-frequency customers represent $1,850 in monthly recurring revenue currently at danger of churning.',
-    whatToDo: 'Deploy a win-back campaign offering a 15% personalized incentive or reach out via VIP support for direct feedback.'
+    whatWeFound: '24 regular patrons who previously visited every 1-2 weeks have exceeded their expected visit window by 30+ days.',
+    whyItMatters: 'At-risk high-frequency patrons represent ₹18,500 in monthly recurring revenue currently at danger of churning.',
+    whatToDo: 'Deploy a personalized WhatsApp win-back voucher offering a complimentary artisan dessert on orders above ₹499.'
   }
 ];
 
 export const CUSTOMER_OPPORTUNITY_DEMO: CustomerOpportunity = {
   id: 'opp_1',
   title: 'Growth Opportunity',
-  potentialOpportunity: 'Convert first-time customers into repeat customers',
-  targetAudience: '184 recent first-time buyers (past 30 days)',
-  recommendedAction: 'Trigger a 14-day post-purchase automated re-engagement campaign offering personalized product recommendations.',
-  expectedImpact: 'Estimated +$4,200 to +$6,500 monthly recurring revenue gain based on standard 18% repeat conversion lift.'
+  potentialOpportunity: 'Convert first-time diners into loyal repeat customers',
+  targetAudience: '184 recent first-time diners (past 30 days)',
+  recommendedAction: 'Trigger a 7-day post-visit automated re-engagement campaign offering a loyalty discount on their next direct order.',
+  expectedImpact: 'Estimated +₹35,000 to +₹50,000 monthly recurring revenue gain based on standard 18% repeat conversion lift.'
 };

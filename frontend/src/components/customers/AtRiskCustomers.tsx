@@ -51,7 +51,7 @@ export const AtRiskCustomers: React.FC<AtRiskCustomersProps> = ({ atRiskCustomer
 
         <div className="bg-slate-950/80 border border-slate-800 rounded-xl px-3.5 py-2 text-right shrink-0">
           <span className="text-[10px] text-slate-400 font-bold uppercase block">Est. Revenue at Risk</span>
-          <span className="text-sm font-mono font-black text-rose-400">$1,850.00 / mo</span>
+          <span className="text-sm font-mono font-black text-rose-400">₹42,500 / mo</span>
         </div>
       </div>
 

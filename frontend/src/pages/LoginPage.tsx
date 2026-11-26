@@ -4,7 +4,7 @@ import { useAuthStore } from '../stores/useAuthStore';
 import { AuthModal } from '../components/AuthModal';
 
 export const LoginPage: React.FC = () => {
-  const { firebaseUser, userProfile, isDemoMode, loading } = useAuthStore();
+  const { firebaseUser, userProfile, isDemoMode, isGuestMode, loading } = useAuthStore();
 
   if (loading) {
     return (
@@ -17,7 +17,7 @@ export const LoginPage: React.FC = () => {
     );
   }
 
-  if (isDemoMode || (firebaseUser && userProfile)) {
+  if (isDemoMode || isGuestMode || (firebaseUser && userProfile)) {
     return <Navigate to="/app" replace />;
   }
 

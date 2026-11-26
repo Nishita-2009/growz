@@ -51,7 +51,7 @@ export const ChannelComparison: React.FC<ChannelComparisonProps> = ({ channels }
       case 'Conversion Rate':
         return 'Conversion Rate (%)';
       case 'Marketing Spend':
-        return 'Marketing Spend ($)';
+        return 'Marketing Spend (₹)';
       case 'ROI':
         return 'ROI Multiplier (x)';
     }

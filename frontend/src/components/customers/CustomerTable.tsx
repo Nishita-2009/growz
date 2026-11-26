@@ -246,10 +246,10 @@ export const CustomerTable: React.FC<CustomerTableProps> = ({
                       {cust.orders}
                     </td>
                     <td className="py-3.5 px-4 text-slate-100 font-mono font-extrabold">
-                      ${cust.totalSpent.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                      ₹{cust.totalSpent.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                     </td>
                     <td className="py-3.5 px-4 text-slate-200 font-mono">
-                      ${cust.avgOrderValue.toFixed(2)}
+                      ₹{cust.avgOrderValue.toFixed(2)}
                     </td>
                     <td className="py-3.5 px-4 text-slate-400 font-medium">
                       <div className="flex items-center space-x-1">

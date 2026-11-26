@@ -50,8 +50,8 @@ const IconMap: Record<string, React.FC<{ className?: string }>> = {
 };
 
 const formatCurrency = (val: number | null) => {
-  if (val === null || val === undefined) return '$0';
-  return `$${val.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+  if (val === null || val === undefined) return '₹0';
+  return `₹${val.toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
 };
 
 const formatNumber = (val: number | null) => {

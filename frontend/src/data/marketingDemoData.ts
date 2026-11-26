@@ -261,8 +261,8 @@ export const AI_MARKETING_INSIGHTS_DEMO: MarketingInsight[] = [
     id: 'msg_2',
     channelTag: 'Paid Advertising CAC',
     whatWeFound: 'Paid Advertising generated 38,000 impressions but yielded only 18 leads with a 1.1x ROI.',
-    whyItMatters: 'Broad paid ad targeting is inflating overall CAC ($50.73) while retargeting and Google Search yield 4.5x higher return.',
-    whatToDo: 'Refine paid ad audience parameters to focus on retargeting past website visitors rather than cold broad audiences.'
+    whyItMatters: 'Broad paid ad targeting is inflating overall CAC (₹380) while WhatsApp broadcasts and Google Maps yield 18.3x higher return.',
+    whatToDo: 'Refine paid ad audience parameters to focus on geo-targeted retargeting in Jubilee Hills rather than cold broad audiences.'
   }
 ];
 
@@ -297,9 +297,9 @@ export const MARKETING_OPPORTUNITIES_DEMO: MarketingOpportunityItem[] = [
   {
     id: 'opp_4',
     title: 'Reduce Customer Acquisition Cost',
-    evidence: 'Paid Advertising CAC is $100+ compared to organic Google CAC of $11.50.',
-    recommendedAction: 'Reallocate $500 monthly paid budget to hyper-targeted search ads.',
-    expectedImpact: 'Estimated reduction of overall CAC by $8.50 per acquired customer.',
+    evidence: 'Paid Advertising CAC is ₹380 compared to organic Google Maps CAC of ₹45.',
+    recommendedAction: 'Reallocate ₹5,000 monthly paid budget to hyper-targeted local search ads and WhatsApp campaigns.',
+    expectedImpact: 'Estimated reduction of overall CAC by ₹28 per acquired customer.',
     difficulty: 'Medium',
     category: 'Budget Allocation'
   }

@@ -69,6 +69,8 @@ export interface BusinessAnalytics {
 
 
 import { useAuthStore } from '../stores/useAuthStore';
+import { useBusinessProfileStore } from '../stores/useBusinessProfileStore';
+import { DEMO_BUSINESS_ANALYTICS, computeGuestAnalytics } from '../data/analyticsDemoData';
 
 function getServiceHeaders(businessId?: string): Record<string, string> {
   const headers: Record<string, string> = {
@@ -98,26 +100,44 @@ const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api
 
 export const analyticsService = {
   /**
-   * Fetches deterministic business analytics calculated from PostgreSQL database.
+   * Fetches deterministic business analytics.
+   * Returns consistent demo data immediately in demo mode,
+   * derives isolated baseline analytics for guest sessions,
+   * and queries PostgreSQL for authenticated users.
    */
   async getBusinessAnalytics(businessId?: string): Promise<BusinessAnalytics> {
-    const headers = getServiceHeaders(businessId);
+    const authState = useAuthStore.getState();
 
+    // 1. Instant full demo dataset for demo mode
+    if (authState.isDemoMode) {
+      return DEMO_BUSINESS_ANALYTICS;
+    }
+
+    // 2. For guest mode or if offline, attempt backend with graceful deterministic fallback
+    const headers = getServiceHeaders(businessId);
     const cleanBase = BASE_URL.replace(/\/+$/, '');
     const endpoint = cleanBase.endsWith('/api/v1')
       ? `${cleanBase}/analytics/overview`
       : `${cleanBase}/api/v1/analytics/overview`;
 
-    const response = await fetch(endpoint, {
-      method: 'GET',
-      headers,
-    });
+    try {
+      const response = await fetch(endpoint, {
+        method: 'GET',
+        headers,
+      });
 
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => ({ detail: 'Failed to fetch business analytics' }));
-      throw new Error(errorData.detail || 'Failed to fetch business analytics from backend.');
+      if (response.ok) {
+        const data = await response.json();
+        if (data && data.data_status !== 'no_data') {
+          return data;
+        }
+      }
+    } catch (err) {
+      console.warn('Backend analytics service unreachable, falling back to local business analytics engine:', err);
     }
 
-    return response.json();
+    // Fallback for guest mode or new businesses without backend data imports
+    const profile = useBusinessProfileStore.getState().profile;
+    return computeGuestAnalytics(profile);
   },
 };
