@@ -13,6 +13,7 @@ import { OpportunitiesModule } from '../components/intelligence/OpportunitiesMod
 import { DataImportModule } from '../components/dataImport/DataImportModule';
 import { SettingsModule } from '../components/settings/SettingsModule';
 import { BusinessProfileModule } from '../components/profile/BusinessProfileModule';
+import { ErrorBoundary } from '../components/common/ErrorBoundary';
 import { NotFoundPage } from './NotFoundPage';
 import { 
   LayoutDashboard, 
@@ -62,10 +63,10 @@ export const AppShell: React.FC = () => {
     { id: 'data', label: 'Data & Integrations', path: '/app/data', icon: Database },
     { id: 'opportunities', label: 'Opportunity Detector', path: '/app/opportunities', icon: Sparkles },
     { id: 'financials', label: 'Financial Analytics', path: '/app/financials', icon: BarChart2 },
-    { id: 'inventory', label: 'Inventory & Stock', path: '/app/inventory', icon: Package, badge: profile.maintainsInventory === 'Yes' ? 'Active' : undefined },
+    { id: 'inventory', label: 'Inventory & Stock', path: '/app/inventory', icon: Package, badge: profile?.maintainsInventory === 'Yes' ? 'Active' : undefined },
     { id: 'customers', label: 'Customers & CRM', path: '/app/customers', icon: Users },
     { id: 'marketing', label: 'Marketing Channels', path: '/app/marketing', icon: Share2 },
-    { id: 'missions', label: 'Growth Missions', path: '/app/missions', icon: Target, badge: `${profile.goals.length} Goals` },
+    { id: 'missions', label: 'Growth Missions', path: '/app/missions', icon: Target, badge: profile?.goals?.length ? `${profile.goals.length} Goals` : undefined },
     { id: 'settings', label: 'Business Settings', path: '/app/settings', icon: Settings },
     { id: 'profile', label: 'Edit Business Profile', path: '/app/profile', icon: UserCheck },
   ];
@@ -273,19 +274,21 @@ export const AppShell: React.FC = () => {
 
         {/* Routed Dashboard & Module Views */}
         <div className="flex-1">
-          <Routes>
-            <Route path="" element={<DynamicDashboard />} />
-            <Route path="data/*" element={<DataImportModule />} />
-            <Route path="financials" element={<FinancialsModule />} />
-            <Route path="inventory" element={<InventoryModule />} />
-            <Route path="customers" element={<CustomersModule />} />
-            <Route path="marketing" element={<MarketingModule />} />
-            <Route path="missions/*" element={<MissionsModule />} />
-            <Route path="opportunities/*" element={<OpportunitiesModule />} />
-            <Route path="settings" element={<SettingsModule />} />
-            <Route path="profile" element={<BusinessProfileModule />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
+          <ErrorBoundary fallbackTitle="Dashboard Module Error">
+            <Routes>
+              <Route path="" element={<DynamicDashboard />} />
+              <Route path="data/*" element={<DataImportModule />} />
+              <Route path="financials" element={<FinancialsModule />} />
+              <Route path="inventory" element={<InventoryModule />} />
+              <Route path="customers" element={<CustomersModule />} />
+              <Route path="marketing" element={<MarketingModule />} />
+              <Route path="missions/*" element={<MissionsModule />} />
+              <Route path="opportunities/*" element={<OpportunitiesModule />} />
+              <Route path="settings" element={<SettingsModule />} />
+              <Route path="profile" element={<BusinessProfileModule />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </ErrorBoundary>
         </div>
       </main>
     </div>

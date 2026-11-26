@@ -9,8 +9,9 @@ import {
 } from '../types/dashboard';
 
 export function getDashboardConfig(profile: BusinessProfile): DashboardConfig {
-  const businessName = profile.businessName || 'My Business';
-  const rawCategory = (profile.businessType || '').toLowerCase();
+  const safeProfile = profile || ({} as BusinessProfile);
+  const businessName = safeProfile.businessName || 'My Business';
+  const rawCategory = (safeProfile.businessType || '').toLowerCase();
 
   // Determine normalized category
   let categoryKey: 'Retail' | 'Restaurant' | 'Manufacturing' | 'Service Business' | 'E-commerce' | 'Professional Services' | 'Other' = 'Other';
